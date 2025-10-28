@@ -1,0 +1,10 @@
+<?php
+require_once 'config.php';
+
+// Hapus semua session
+session_destroy();
+
+// Redirect ke halaman utama
+header('Location: index.php');
+exit();
+?>

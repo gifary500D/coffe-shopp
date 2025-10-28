@@ -1,0 +1,92 @@
+-- Membuat database
+CREATE DATABASE IF NOT EXISTS db_coffeeshop;
+USE db_coffeeshop;
+
+-- Tabel untuk users (admin dan owner)
+CREATE TABLE tb_users (
+    id INT(11) NOT NULL AUTO_INCREMENT,
+    username VARCHAR(50) NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    role ENUM('admin', 'owner') NOT NULL,
+    nama_lengkap VARCHAR(100) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id)
+);
+
+-- Tabel untuk menu
+CREATE TABLE tb_menu (
+    id INT(11) NOT NULL AUTO_INCREMENT,
+    nama_menu VARCHAR(100) NOT NULL,
+    kategori ENUM('best_seller', 'coffee', 'non_coffee', 'food', 'snack') NOT NULL,
+    harga INT(11) NOT NULL,
+    deskripsi TEXT,
+    gambar VARCHAR(255),
+    status ENUM('aktif', 'tidak_aktif') DEFAULT 'aktif',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id)
+);
+
+-- Tabel untuk promo
+CREATE TABLE tb_promo (
+    id INT(11) NOT NULL AUTO_INCREMENT,
+    judul_promo VARCHAR(100) NOT NULL,
+    deskripsi TEXT NOT NULL,
+    gambar VARCHAR(255),
+    tanggal_mulai DATE NOT NULL,
+    tanggal_selesai DATE NOT NULL,
+    status ENUM('aktif', 'tidak_aktif') DEFAULT 'aktif',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id)
+);
+
+-- Tabel untuk transaksi harian
+CREATE TABLE tb_transaksi (
+    id INT(11) NOT NULL AUTO_INCREMENT,
+    tanggal DATE NOT NULL,
+    nama_menu VARCHAR(100) NOT NULL,
+    jumlah INT(11) NOT NULL,
+    harga_satuan INT(11) NOT NULL,
+    total_harga INT(11) NOT NULL,
+    catatan TEXT,
+    created_by INT(11) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    FOREIGN KEY (created_by) REFERENCES tb_users(id)
+);
+
+-- Tabel untuk slider
+CREATE TABLE tb_slider (
+    id INT(11) NOT NULL AUTO_INCREMENT,
+    judul VARCHAR(100) NOT NULL,
+    deskripsi TEXT,
+    gambar VARCHAR(255) NOT NULL,
+    urutan INT(11) DEFAULT 1,
+    status ENUM('aktif', 'tidak_aktif') DEFAULT 'aktif',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id)
+);
+
+-- Insert data default users
+INSERT INTO tb_users (username, password, role, nama_lengkap) VALUES
+('admin', MD5('admin123'), 'admin', 'Administrator Coffee Shop'),
+('owner', MD5('owner123'), 'owner', 'Owner Coffee Shop');
+
+-- Insert data sample menu
+INSERT INTO tb_menu (nama_menu, kategori, harga, deskripsi, status) VALUES
+('Cappuccino Special', 'best_seller', 25000, 'Cappuccino dengan foam art yang indah', 'aktif'),
+('Espresso Premium', 'best_seller', 20000, 'Espresso dengan biji kopi pilihan', 'aktif'),
+('Latte Vanilla', 'coffee', 28000, 'Latte dengan sirup vanilla', 'aktif'),
+('Americano', 'coffee', 18000, 'Kopi hitam klasik dengan rasa yang kuat', 'aktif'),
+('Croissant Butter', 'food', 15000, 'Croissant segar dengan butter', 'aktif'),
+('Chocolate Cake', 'food', 35000, 'Kue coklat lembut dengan topping cream', 'aktif');
+
+-- Insert data sample promo
+INSERT INTO tb_promo (judul_promo, deskripsi, tanggal_mulai, tanggal_selesai, status) VALUES
+('Promo Hari Senin', 'Diskon 20% untuk semua menu coffee setiap hari Senin', '2024-01-01', '2024-12-31', 'aktif'),
+('Buy 2 Get 1', 'Beli 2 minuman gratis 1 snack', '2024-01-01', '2024-12-31', 'aktif');
+
+-- Insert data sample slider
+INSERT INTO tb_slider (judul, deskripsi, gambar, urutan, status) VALUES
+('Selamat Datang di Coffee Shop Kami', 'Nikmati kopi terbaik dengan suasana yang nyaman', 'slider1.jpg', 1, 'aktif'),
+('Menu Best Seller', 'Coba menu favorit pelanggan kami', 'slider2.jpg', 2, 'aktif'),
+('Promo Spesial', 'Dapatkan promo menarik setiap harinya', 'slider3.jpg', 3, 'aktif');
